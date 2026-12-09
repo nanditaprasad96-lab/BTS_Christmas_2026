@@ -106,6 +106,11 @@ h1{color:#7B2FD0}
 #whale{position:absolute;left:0;top:0;pointer-events:none;width:16.4%;text-align:center;visibility:hidden}
 #whale svg{display:block;width:100%;height:auto}
 #whale span{font-family:"Nanum Pen Script","Caveat",cursive;font-size:4.2cqw;line-height:1.1;display:block;white-space:nowrap;color:var(--accent)}
+.desk .cap{font-size:13px;height:24px;line-height:24px;left:8px;right:8px}
+.desk .slot.has .pick{border-width:5px;border-bottom-width:32px;border-radius:16px}
+.desk #whale{width:12.1%}
+.desk #whale span{font-size:3.1cqw}
+.desk .hint{font-size:16px}
 </style>
 </head>
 <body>
@@ -144,17 +149,31 @@ h1{color:#7B2FD0}
   // seven stars in an arc, one per member
   var stars=document.getElementById("stars"),starEls=[];
   // seven stars placed from the real Big Dipper (Alkaid, Mizar, Alioth, Megrez, Phecda, Merak, Dubhe); lines join once both ends are lit
-  var ST=[{"x": 196, "y": 1152, "tx": 202, "ty": 1186, "a": "start", "l": "7"}, {"x": 218, "y": 638, "tx": 227, "ty": 636, "a": "start", "l": "7"}, {"x": 226, "y": 491, "tx": 217, "ty": 489, "a": "end", "l": "7"}, {"x": 294, "y": 1128, "tx": 288, "ty": 1162, "a": "end", "l": "7"}, {"x": 214, "y": 819, "tx": 205, "ty": 817, "a": "end", "l": "7"}, {"x": 146, "y": 907, "tx": 146, "ty": 895, "a": "middle", "l": "7"}, {"x": 161, "y": 300, "tx": 170, "ty": 298, "a": "start", "l": "7"}];
+  var ST0=[{"x": 196, "y": 1152, "tx": 202, "ty": 1186, "a": "start", "l": "7"}, {"x": 218, "y": 638, "tx": 227, "ty": 636, "a": "start", "l": "7"}, {"x": 226, "y": 491, "tx": 217, "ty": 489, "a": "end", "l": "7"}, {"x": 294, "y": 1128, "tx": 288, "ty": 1162, "a": "end", "l": "7"}, {"x": 214, "y": 819, "tx": 205, "ty": 817, "a": "end", "l": "7"}, {"x": 146, "y": 907, "tx": 146, "ty": 895, "a": "middle", "l": "7"}, {"x": 161, "y": 300, "tx": 170, "ty": 298, "a": "start", "l": "7"}];
+  var PH0=[[44, 1118, 128], [78, 534, 128], [240, 395, 128], [303, 1024, 128], [258, 715, 128], [6, 897, 128], [24, 196, 128]]; // photo boxes: left, top, width (in card units)
+  var DESK=window.innerWidth>=700; // wide screens get bigger photos spread farther apart
+  var ST_D=[{"x": 328, "y": 1735, "tx": 337, "ty": 1783, "a": "start", "l": "7"}, {"x": 376, "y": 957, "tx": 389, "ty": 954, "a": "start", "l": "7"}, {"x": 468, "y": 737, "tx": 456, "ty": 735, "a": "end", "l": "7"}, {"x": 595, "y": 1692, "tx": 587, "ty": 1740, "a": "end", "l": "7"}, {"x": 461, "y": 1229, "tx": 448, "ty": 1226, "a": "end", "l": "7"}, {"x": 239, "y": 1370, "tx": 239, "ty": 1353, "a": "middle", "l": "7"}, {"x": 269, "y": 450, "tx": 282, "ty": 447, "a": "start", "l": "7"}];
+  var PH_D=[[116, 1688, 179], [180, 812, 179], [488, 603, 179], [608, 1546, 179], [522, 1083, 179], [43, 1356, 179], [78, 304, 179]];
+  var ST=DESK?ST_D:ST0,PH=DESK?PH_D:PH0,VW=DESK?836:440,STAGE_H=DESK?2078:1385,GS=DESK?1.4:1;
   var PTS=ST.map(function(t){return [t.x,t.y]});
-  var PH=[[44, 1118, 128], [78, 534, 128], [240, 395, 128], [303, 1024, 128], [258, 715, 128], [6, 897, 128], [24, 196, 128]]; // photo boxes: left, top, width (in card units)
-  var STAGE_H=1385;
+  if(DESK){
+    document.documentElement.classList.add("desk");
+    document.querySelector("main").style.maxWidth="880px";
+    document.querySelector(".stage").style.aspectRatio=VW+" / "+STAGE_H;
+    document.querySelector(".stage svg").setAttribute("viewBox","0 0 "+VW+" "+STAGE_H);
+    var mc1=document.querySelector(".mc1");mc1.setAttribute("x",VW/2);mc1.setAttribute("y",125);mc1.setAttribute("textLength",504);mc1.style.fontSize="87px";
+    var am=document.getElementById("allmsg"),at=am.querySelectorAll("text");
+    at[0].setAttribute("x",VW/2);at[0].setAttribute("y",1500);at[1].setAttribute("x",VW/2);at[1].setAttribute("y",1530);am.style.fontSize="18px";
+  }
+  var wasDesk=DESK,rzt;
+  addEventListener("resize",function(){if((innerWidth>=700)!==wasDesk){clearTimeout(rzt);rzt=setTimeout(function(){location.reload()},250)}});
   // member order: RM, Jin, Yoongi, Hobi, Jimin, V, JK. Stars follow the real Big Dipper from the tattoo picture:
   // JK (handle tip), Yoongi, Jin, Jimin (where the handle meets the bowl), then V, RM, Hobi around the bowl.
   var EDGES=[[6,2],[2,1],[1,4],[4,5],[5,0],[0,3],[3,4]];
   var ORDER=[6,2,1,4,5,0,3]; // order along the Big Dipper tattoo: JK, Yoongi, Jin, Jimin, V, RM, Hobi
   var linksG=document.getElementById("links"),linkEls=[];
   EDGES.forEach(function(e){
-    var a=PTS[e[0]],b=PTS[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy),ux=dx/d,uy=dy/d,g=13;
+    var a=PTS[e[0]],b=PTS[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy),ux=dx/d,uy=dy/d,g=13*GS;
     var l=document.createElementNS(NS,"line");
     l.setAttribute("x1",a[0]+ux*g);l.setAttribute("y1",a[1]+uy*g);
     l.setAttribute("x2",b[0]-ux*g);l.setAttribute("y2",b[1]-uy*g);
@@ -176,8 +195,8 @@ h1{color:#7B2FD0}
     
     var t=ST[i];
     var s=document.createElementNS(NS,"g");s.setAttribute("class","star7");s.setAttribute("aria-hidden","true");
-    var dot=document.createElementNS(NS,"polygon"),P=[];for(var k=0;k<10;k++){var an=-Math.PI/2+k*Math.PI/5,rr=k%2?5:12;P.push((t.x+rr*Math.cos(an)).toFixed(1)+","+(t.y+rr*Math.sin(an)).toFixed(1))}dot.setAttribute("points",P.join(" "));dot.setAttribute("class","dot");
-    var sv=document.createElementNS(NS,"text");sv.setAttribute("x",t.tx);sv.setAttribute("y",t.ty);sv.setAttribute("text-anchor",t.a);sv.setAttribute("class","seven");if(t.l==="STAR7"){var ts=document.createElementNS(NS,"tspan");ts.setAttribute("font-size","22");ts.setAttribute("dy","-5");ts.textContent="\u2605";var t7=document.createElementNS(NS,"tspan");t7.setAttribute("dy","5");t7.setAttribute("dx","2");t7.textContent="7";sv.appendChild(ts);sv.appendChild(t7)}else sv.textContent=t.l;
+    var dot=document.createElementNS(NS,"polygon"),P=[];for(var k=0;k<10;k++){var an=-Math.PI/2+k*Math.PI/5,rr=(k%2?5:12)*GS;P.push((t.x+rr*Math.cos(an)).toFixed(1)+","+(t.y+rr*Math.sin(an)).toFixed(1))}dot.setAttribute("points",P.join(" "));dot.setAttribute("class","dot");
+    var sv=document.createElementNS(NS,"text");sv.setAttribute("x",t.tx);sv.setAttribute("y",t.ty);sv.setAttribute("text-anchor",t.a);sv.setAttribute("class","seven");sv.style.fontSize=(44*GS)+"px";if(t.l==="STAR7"){var ts=document.createElementNS(NS,"tspan");ts.setAttribute("font-size","22");ts.setAttribute("dy","-5");ts.textContent="\u2605";var t7=document.createElementNS(NS,"tspan");t7.setAttribute("dy","5");t7.setAttribute("dx","2");t7.textContent="7";sv.appendChild(ts);sv.appendChild(t7)}else sv.textContent=t.l;
     s.appendChild(dot);s.appendChild(sv);
     stars.appendChild(s);starEls.push(s);
     (function(el,idx){
@@ -229,7 +248,7 @@ h1{color:#7B2FD0}
   var photos=document.getElementById("photos");
   MEMBERS.forEach(function(m,idx){
     var slot=document.createElement("div");slot.className="slot has";
-    slot.style.left=(PH[idx][0]/440*100)+"%";slot.style.top=(PH[idx][1]/STAGE_H*100)+"%";slot.style.width=(PH[idx][2]/440*100)+"%";
+    slot.style.left=(PH[idx][0]/VW*100)+"%";slot.style.top=(PH[idx][1]/STAGE_H*100)+"%";slot.style.width=(PH[idx][2]/VW*100)+"%";
     slot.style.transform="rotate("+(idx%2?2:-2)+"deg)";
     var pick=document.createElement("button");pick.type="button";pick.className="pick";
     pick.setAttribute("aria-label","Light 7 number "+(idx+1)+" and show a song");
@@ -283,16 +302,17 @@ h1{color:#7B2FD0}
 
   // a whale weaves through the gaps between the photos, at random times and in either direction
   var wh=document.getElementById("whale"),stageEl=wh.parentNode;
-  var PATH=[[490,260],[300,260],[200,330],[200,442],[150,474],[40,482],[40,820],[180,825],[200,960],[232,1100],[232,1290],[490,1300]];
+  var PATH0=[[490,260],[300,260],[200,330],[200,442],[150,474],[40,482],[40,820],[180,825],[200,960],[232,1100],[232,1290],[490,1300]];
+  var PATH=DESK?PATH0.map(function(q){return [q[0]*1.9,q[1]*1.5]}):PATH0;
   function swim(){
     var p=Math.random()<.5?PATH.slice():PATH.slice().reverse(),len=[],total=0,t0=null;
     for(var k=1;k<p.length;k++){var d=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);len.push(d);total+=d}
     function step(now){
       if(t0===null)t0=now;
-      var d=(now-t0)*.085;
+      var d=(now-t0)*.085*(DESK?1.6:1);
       if(d>=total){wh.style.visibility="hidden";setTimeout(swim,3000+Math.random()*9000);return}
       var k=0;while(d>len[k]){d-=len[k];k++}
-      var a=p[k],b=p[k+1],q=d/len[k],u=stageEl.clientWidth/440;
+      var a=p[k],b=p[k+1],q=d/len[k],u=stageEl.clientWidth/VW;
       wh.style.transform="translate("+((a[0]+(b[0]-a[0])*q)*u-wh.offsetWidth/2)+"px,"+((a[1]+(b[1]-a[1])*q)*u-wh.offsetHeight/2)+"px)";
       if(b[0]!==a[0])wh.querySelector("svg").style.transform=b[0]>a[0]?"scaleX(-1)":"none";
       wh.style.visibility="visible";
