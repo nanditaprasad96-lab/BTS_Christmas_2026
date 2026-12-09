@@ -120,7 +120,7 @@ h1{color:#7B2FD0}
   <svg viewBox="0 0 440 1385" role="img" aria-label="Merry Christmas. Seven photos laid out as the Big Dipper, each with a handwritten 7 that lights up when the photo is tapped">
     <g id="links"></g>
     <g id="stars"></g>
-    <text class="mc1" x="220" y="92" text-anchor="middle" textLength="360" lengthAdjust="spacingAndGlyphs">Merry <tspan class="mc2c">Christmas</tspan></text>
+    <text class="mc1" id="cardTitle" x="220" y="92" text-anchor="middle" textLength="360" lengthAdjust="spacingAndGlyphs">Merry <tspan class="mc2c">Christmas</tspan></text>
     <g id="allmsg" aria-live="polite"><text x="217" y="1000" text-anchor="middle">All seven lit.</text><text x="217" y="1020" text-anchor="middle">Ot7 forever 💜</text></g>
   </svg>
   <div id="whale" aria-hidden="true"><svg viewBox="0 0 130 80">
@@ -141,6 +141,27 @@ h1{color:#7B2FD0}
 <script>
 (function(){
   var NS="http://www.w3.org/2000/svg";
+  var recipient=new URLSearchParams(location.search).get("to");
+
+if(recipient){
+  recipient=recipient.trim().replace(/\+/g," ");
+
+  var cardTitle=document.getElementById("cardTitle");
+
+  if(cardTitle){
+    cardTitle.textContent="";
+
+    var merry=document.createElementNS(NS,"tspan");
+    merry.textContent="Merry Christmas, ";
+
+    var name=document.createElementNS(NS,"tspan");
+    name.setAttribute("class","mc2c");
+    name.textContent=recipient;
+
+    cardTitle.appendChild(merry);
+    cardTitle.appendChild(name);
+  }
+}
   var seed=7;
   function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
   var hint=document.getElementById("hint");
