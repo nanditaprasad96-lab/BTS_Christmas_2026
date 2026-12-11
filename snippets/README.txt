@@ -1,13 +1,14 @@
-PUT YOUR 7 SNIPPETS IN THIS FOLDER
-Use short audio files of your own (about 15 seconds, mp3), named exactly:
+Put your snippet audio files in this folder, with exactly these names:
 
-  rm.mp3      (photo 1, RM)
-  jin.mp3     (photo 2, Jin)
-  yoongi.mp3  (photo 3, Yoongi)
-  hobi.mp3    (photo 4, Hobi)
-  jimin.mp3   (photo 5, Jimin)
-  v.mp3       (photo 6, V)
-  jk.mp3      (photo 7, JK)
+01-wild-flower.mp3   (RM, Wild Flower)
+02-moon.mp3          (RM x Jin, Moon)
+03-respect.mp3       (RM x Suga, Respect)
+04-mic-drop.mp3      (RM x j-hope, Mic Drop)
+05-promise.mp3       (RM x Jimin, Promise)
+06-4-oclock.mp3      (RM x V, 4 O'Clock)
+07-my-time.mp3       (RM x Jung Kook, My Time)
 
-Keep this "snippets" folder next to index.html when you upload to your site.
-If a file is missing, that photo plays the soft chime instead.
+Tips:
+- Short clips (15 to 30 seconds) work best. Anything longer is cut off after 30 seconds.
+- Names are case sensitive on GitHub Pages, so keep them lowercase.
+- If a file is missing, that painting plays its YouTube clip instead.
